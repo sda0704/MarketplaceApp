@@ -15,11 +15,12 @@ class ProductController(BaseController):
         categories = category_model.get_all()
         
         category_id = self.request.get("category")
+        sort = self.request.get("sort", "default")
         
         title = "Каталог товаров"
         
         if category_id is None:
-            products = product_model.get_all()
+            products = product_model.get_all(sort)
         else:
             #Параметры запроса приходят строками
             if not category_id.isascii() or not category_id.isdigit():
@@ -46,12 +47,30 @@ class ProductController(BaseController):
                 )
 
             title = category["name"]
-            products = product_model.get_by_category(category_id)
+            products = product_model.get_by_category(category_id, sort)
+
+        if category_id is None:
+            sort_url = "/products?"
+        else:
+            sort_url = "/products?category=" + str(category_id) + "&"
+
+        q = self.request.get("q", "").strip()
+
+        if q:
+            found = []
+
+            for product in products:
+                if q.lower() in product["name"].lower():
+                    found.append(product)
+
+            products = found
 
         env = {
             "title": title,
             "categories": categories,
-            "products": products
+            "products": products,
+            "sort_url": sort_url,
+            "q": q
         }
 
         content = self.render("products.html", env)
