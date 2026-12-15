@@ -12,30 +12,73 @@ def get_connection():
     return connection
 
 def init_db():
-    """Создает таблицы категории и продукты."""
+    """Создает таблицы и добавляет необходимые поля."""
 
     connection = get_connection()
+    
+    try:
+        connection.executescript("""
+            CREATE TABLE IF NOT EXISTS categories (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL UNIQUE,
+                description TEXT
+            );
 
-    connection.executescript("""
-        CREATE TABLE IF NOT EXISTS categories(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL UNIQUE,
-        description TEXT
-        );
+            CREATE TABLE IF NOT EXISTS products (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                description TEXT,
+                price REAL NOT NULL,
+                category_id INTEGER,
+                FOREIGN KEY (category_id) REFERENCES categories(id)
+            );
 
-        CREATE TABLE IF NOT EXISTS products (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        description TEXT,
-        price REAL NOT NULL,
-        category_id INTEGER,
-        FOREIGN KEY (category_id) REFERENCES categories(id)
-        );
-    """)
+            CREATE TABLE IF NOT EXISTS content_types (
+                extension TEXT PRIMARY KEY,
+                content_type TEXT NOT NULL
+            );
+        """)
+        
+        rows = connection.execute(
+            "PRAGMA table_info(products)"
+        ).fetchall()
+        
+        columns = []
+        
+        for row in rows:
+            columns.append(row["name"])
+            
+        # Добавляем поле только при его отсутствии.
+        if "image_path" not in columns:
+            connection.execute("""
+                ALTER TABLE products
+                ADD COLUMN image_path TEXT NOT NULL
+                DEFAULT '/static/images/no-image.svg'
+            """)
 
-    connection.commit()
-    connection.close()
+        types = [
+            (".css", "text/css; charset=utf-8"),
+            (".jpg", "image/jpeg"),
+            (".jpeg", "image/jpeg"),
+            (".png", "image/png"),
+            (".gif", "image/gif"),
+            (".webp", "image/webp"),
+            (".svg", "image/svg+xml")
+        ]
 
+        connection.executemany(
+            """
+            INSERT OR IGNORE INTO content_types
+                (extension, content_type)
+            VALUES (?, ?)
+            """,
+            types
+        )
+
+        connection.commit()
+
+    finally:
+        connection.close()
 
 
 def seed_db():

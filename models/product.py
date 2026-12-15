@@ -20,7 +20,7 @@ def get_all(sort="default"):
     try:
         return connection.execute(
             f"""
-            SELECT id, name, description, price, category_id
+            SELECT id, name, description, price, category_id, image_path
             FROM products
             ORDER BY {order_by}
             """
@@ -35,7 +35,7 @@ def get_by_id(product_id):
     try:
         return connection.execute(
                """
-            SELECT id, name, description, price, category_id
+            SELECT id, name, description, price, category_id, image_path
             FROM products
             WHERE id = ?
             """,
@@ -52,7 +52,7 @@ def get_by_category(category_id, sort="default"):
     try:
         return connection.execute(
             f"""
-            SELECT id, name, description, price, category_id
+            SELECT id, name, description, price, category_id, image_path
             FROM products
             WHERE category_id = ?
             ORDER BY {order_by}

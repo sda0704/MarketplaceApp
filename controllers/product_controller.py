@@ -94,7 +94,8 @@ class ProductController(BaseController):
             {
             "name": product["name"],
             "description": product["description"] or "",
-            "price": product["price"]
+            "price": product["price"],
+            "image_path": product["image_path"],
             }
         )
         

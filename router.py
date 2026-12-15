@@ -1,7 +1,7 @@
 """Роутер"""
 from request import Request
 from response import Response
-
+import static_files
 from constants import _404
 
 class Router:
@@ -44,6 +44,11 @@ class Router:
         Возвращает список байтов.
         """
         request = Request(environ)
+
+        if request.method == "GET" and request.path.startswith("/static/"):
+            response = static_files.get_response(request.path)
+
+            return response.to_wsgi(start_response)
 
         # Разбиваем путь на части.
         # Превращает /product/5 в ["", "product": "5"]

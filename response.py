@@ -26,7 +26,11 @@ class Response:
         Превращает тело в байты, вызывает start_response со статусом и заголовками.
         """
 
-        body_bytes = self.body.encode("utf-8")
+        # Проверяем является ли self.body строкой.
+        if isinstance(self.body, str):
+            body_bytes = self.body.encode("utf-8")
+        else:
+            body_bytes = self.body
 
         headers = list(self.headers)
         headers.append(("Content-Length", str(len(body_bytes))))

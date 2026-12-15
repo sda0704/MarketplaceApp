@@ -1,12 +1,7 @@
 <h1>{{ title }}</h1>
 
 <form action="/products" method="get">
-    <input
-        type="text"
-        name="q"
-        placeholder="Название товара"
-        value="{{ q }}"
-    >
+    <input type="text" name="q" placeholder="Название товара" value="{{ q }}">
 
     <button type="submit">Найти</button>
     <a href="/products">Сбросить</a>
@@ -20,11 +15,11 @@
     </li>
 
     {{ for category in categories }}
-        <li>
-            <a href="/products?category={{ category.id }}">
-                {{ category.name }}
-            </a>
-        </li>
+    <li>
+        <a href="/products?category={{ category.id }}">
+            {{ category.name }}
+        </a>
+    </li>
     {{ endfor }}
 </ul>
 
@@ -58,13 +53,14 @@
 
 <div class="products">
     {{ for p in products }}
-        <div class="card">
-            <h3>
-                <a href="/product/{{ p.id }}">{{ p.name }}</a>
-            </h3>
+    <div class="card">
+        <img class="product-image" src="{{ p.image_path }}" alt="{{ p.name }}">
+        <h3>
+            <a href="/product/{{ p.id }}">{{ p.name }}</a>
+        </h3>
 
-            <p>{{ p.description }}</p>
-            <p><b>{{ p.price }} ₽</b></p>
-        </div>
+        <p>{{ p.description }}</p>
+        <p><b>{{ p.price }} ₽</b></p>
+    </div>
     {{ endfor }}
 </div>
