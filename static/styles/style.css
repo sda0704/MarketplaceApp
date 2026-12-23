@@ -102,3 +102,8 @@ footer {
     text-align: center;
     color: #666666;
 }
+
+header span {
+    color: white;
+    margin-right: 10px;
+}

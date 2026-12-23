@@ -1,0 +1,21 @@
+<h1>Вход</h1>
+
+<p>{{ message }}</p>
+
+<form action="/login" method="post">
+    <p>
+        <label for="username">Логин</label><br>
+        <input id="username" name="username" type="text"
+               value="{{ username }}" autocomplete="username" required>
+    </p>
+
+    <p>
+        <label for="password">Пароль</label><br>
+        <input id="password" name="password" type="password"
+               autocomplete="current-password" required>
+    </p>
+
+    <button type="submit">Войти</button>
+</form>
+
+<p><a href="/register">Зарегистрироваться</a></p>

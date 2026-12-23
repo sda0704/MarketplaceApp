@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from template import Template, Html
 from response import Response
+import sessions
 
 from constants import _200
 
@@ -31,11 +32,21 @@ class BaseController:
         return template.render(env)
 
     def build_page(self, title, content):
-        """Вставляет содержимое страницы в общий шаблон."""
-         
+        username = sessions.get_username(self.request)
+
+        guests = []
+        users = []
+
+        if username is None:
+            guests.append(True)
+        else:
+            users.append(username)
+
         env = {
             "title": title,
-            "content": Html(content)
+            "content": Html(content),
+            "guests": guests,
+            "users": users,
         }
 
         return self.render("base.html", env)
