@@ -10,6 +10,14 @@
 
         <p class="product-price">{{ price }} ₽</p>
 
+        <form id="add-to-cart-form" class="cart-action" action="/cart/add" method="post">
+            <input type="hidden" name="product_id" value="{{ product_id }}">
+
+            <button type="submit">В корзину</button>
+        </form>
+
+        <p id="cart-message" role="status"></p>
+
         <a href="/products">Вернуться в каталог</a>
     </div>
 </div>

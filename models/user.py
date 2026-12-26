@@ -39,3 +39,20 @@ def check_credentials(username, password):
 
     finally:
         connection.close()
+        
+def get_by_username(username):
+    """Получает пользователя по логину."""
+    connection = get_connection()
+
+    try:
+        return connection.execute(
+            """
+            SELECT id, username
+            FROM users
+            WHERE username = ?
+            """,
+            (username,),
+        ).fetchone()
+
+    finally:
+        connection.close()

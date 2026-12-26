@@ -4,28 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="/static/styles/style.css">
+
     <title>{{ title }}</title>
 
+    <link rel="stylesheet" href="/static/styles/style.css">
+    <script src="/static/scripts/cart.js" defer></script>
 </head>
 
 <body>
     <header>
-        <a href="/">Главная</a>
-        <a href="/products">Каталог</a>
-        <a href="/about">О нас</a>
-        {{ for guest in guests }}
-        <a href="/login">Вход</a>
-        <a href="/register">Регистрация</a>
-        {{ endfor }}
+        <div class="header-content">
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/products">Каталог</a>
 
-        {{ for username in users }}
-        <span>Привет, {{ username }}!</span>
+                <a href="/cart">
+                    Корзина
+                    <span id="cart-count">{{ cart_count }}</span>
+                </a>
 
-        <form action="/logout" method="post" style="display: inline;">
-            <button type="submit">Выйти</button>
-        </form>
-        {{ endfor }}
+                <a href="/about">О нас</a>
+            </nav>
+
+            <div class="account">
+                {{ for guest in guests }}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+                {{ endfor }}
+
+                {{ for username in users }}
+                <span>Привет, {{ username }}!</span>
+
+                <form action="/logout" method="post">
+                    <button class="logout-button" type="submit">
+                        Выйти
+                    </button>
+                </form>
+                {{ endfor }}
+            </div>
+        </div>
     </header>
 
     <main>

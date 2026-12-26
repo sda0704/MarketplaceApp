@@ -1,6 +1,6 @@
 <h1>{{ title }}</h1>
 
-<form action="/products" method="get">
+<form class="search-form" action="/products" method="get">
     <input type="text" name="q" placeholder="Название товара" value="{{ q }}">
 
     <button type="submit">Найти</button>
@@ -9,7 +9,7 @@
 
 <h2>Категории</h2>
 
-<ul>
+<ul class="categories">
     <li>
         <a href="/products">Все товары</a>
     </li>
@@ -25,7 +25,7 @@
 
 <h2>Сортировка</h2>
 
-<ul>
+<ul class="sorting">
     <li>
         <a href="{{ sort_url }}sort=default">Обычный порядок</a>
     </li>
@@ -60,7 +60,7 @@
         </h3>
 
         <p>{{ p.description }}</p>
-        <p><b>{{ p.price }} ₽</b></p>
+        <p class="card-price">{{ p.price }} ₽</p>
     </div>
     {{ endfor }}
 </div>

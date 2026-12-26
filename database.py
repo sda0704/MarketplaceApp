@@ -8,6 +8,8 @@ def get_connection():
 
     connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
+    # Проверка связей между таблицами.
+    connection.execute("PRAGMA foreign_keys = ON")
 
     return connection
 
@@ -42,6 +44,18 @@ def init_db():
                 username TEXT NOT NULL UNIQUE,
                 password TEXT NOT NULL
             );
+        
+            CREATE TABLE IF NOT EXISTS cart_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                product_id INTEGER NOT NULL,
+                quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 999),
+
+                UNIQUE (user_id, product_id),
+
+                FOREIGN KEY (user_id) REFERENCES users(id),
+                FOREIGN KEY (product_id) REFERENCES products(id)
+            );
         """)
         
         rows = connection.execute(
@@ -68,7 +82,8 @@ def init_db():
             (".png", "image/png"),
             (".gif", "image/gif"),
             (".webp", "image/webp"),
-            (".svg", "image/svg+xml")
+            (".svg", "image/svg+xml"),
+            (".js", "text/javascript; charset=utf-8"),
         ]
 
         connection.executemany(

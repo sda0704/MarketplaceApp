@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from template import Template, Html
 from response import Response
+from models import cart as cart_model
+from models import user as user_model
 import sessions
 
 from constants import _200
@@ -36,17 +38,24 @@ class BaseController:
 
         guests = []
         users = []
+        cart_count = 0
 
         if username is None:
             guests.append(True)
         else:
             users.append(username)
 
+            user = user_model.get_by_username(username)
+
+            if user is not None:
+                cart_count = cart_model.get_count(user["id"])
+
         env = {
             "title": title,
             "content": Html(content),
             "guests": guests,
             "users": users,
+            "cart_count": cart_count,
         }
 
         return self.render("base.html", env)

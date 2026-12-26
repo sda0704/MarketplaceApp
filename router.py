@@ -32,10 +32,12 @@ class Router:
         from controllers.home_controller import HomeController
         from controllers.product_controller import ProductController
         from controllers.user_controller import UserController
+        from controllers.cart_controller import CartController
 
         self.register(HomeController)
         self.register(ProductController)
         self.register(UserController)
+        self.register(CartController)
 
     def handle(self, environ, start_response):
         """Обрабатывает запрос: находит маршрут и вызывает контроллер.
