@@ -1,0 +1,13 @@
+<h1>Заказ №{{ order_id }} оформлен</h1>
+
+<div class="order-result">
+    <p>Получатель: <strong>{{ customer_name }}</strong></p>
+    <p>Телефон: {{ phone }}</p>
+    <p>Адрес доставки: {{ address }}</p>
+
+    <p class="product-price">
+        Сумма: {{ total }} ₽
+    </p>
+
+    <a href="/products">Продолжить покупки</a>
+</div>

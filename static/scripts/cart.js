@@ -145,3 +145,16 @@ for (const input of quantityInputs) {
         input.form.requestSubmit();
     });
 }
+
+const checkoutForm = document.getElementById("checkout-form");
+
+if (checkoutForm) {
+    checkoutForm.addEventListener("submit", function (event) {
+        if (saving) {
+            event.preventDefault();
+
+            document.getElementById("cart-message").textContent =
+                "Дождись сохранения корзины и нажми ещё раз.";
+        }
+    });
+}

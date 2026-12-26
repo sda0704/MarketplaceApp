@@ -33,11 +33,13 @@ class Router:
         from controllers.product_controller import ProductController
         from controllers.user_controller import UserController
         from controllers.cart_controller import CartController
+        from controllers.order_controller import OrderController
 
         self.register(HomeController)
         self.register(ProductController)
         self.register(UserController)
         self.register(CartController)
+        self.register(OrderController)
 
     def handle(self, environ, start_response):
         """Обрабатывает запрос: находит маршрут и вызывает контроллер.

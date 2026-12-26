@@ -399,3 +399,46 @@ button:focus-visible {
 #cart-empty:empty {
     display: none;
 }
+
+/* Оформление заказа */
+
+.order-form {
+    max-width: 480px;
+    padding: 24px;
+    border: 1px solid #dfe3e9;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.order-form label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.order-form input,
+.order-form textarea {
+    width: 100%;
+}
+
+.order-form textarea {
+    padding: 8px 12px;
+    border: 1px solid #bdc5d0;
+    border-radius: 8px;
+    font: inherit;
+    color: #252b35;
+    resize: vertical;
+}
+
+.order-form textarea:focus-visible {
+    outline: 2px solid #2459a6;
+    outline-offset: 4px;
+}
+
+.order-result {
+    max-width: 640px;
+    padding: 24px;
+    border: 1px solid #dfe3e9;
+    border-radius: 12px;
+    background-color: white;
+    overflow-wrap: anywhere;
+}

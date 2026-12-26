@@ -3,6 +3,7 @@ from pathlib import Path
 
 DB_PATH = Path("shop.db")
 
+
 def get_connection():
     """Открывает соединение с базой данных."""
 
@@ -13,11 +14,12 @@ def get_connection():
 
     return connection
 
+
 def init_db():
     """Создает таблицы и добавляет необходимые поля."""
 
     connection = get_connection()
-    
+
     try:
         connection.executescript("""
             CREATE TABLE IF NOT EXISTS categories (
@@ -56,17 +58,37 @@ def init_db():
                 FOREIGN KEY (user_id) REFERENCES users(id),
                 FOREIGN KEY (product_id) REFERENCES products(id)
             );
+               CREATE TABLE IF NOT EXISTS orders (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                customer_name TEXT NOT NULL,
+                phone TEXT NOT NULL,
+                address TEXT NOT NULL,
+                total_cents INTEGER NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (user_id) REFERENCES users(id)
+            );
+
+                CREATE TABLE IF NOT EXISTS order_items (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                order_id INTEGER NOT NULL,
+                product_id INTEGER NOT NULL,
+                product_name TEXT NOT NULL,
+                price_cents INTEGER NOT NULL,
+                quantity INTEGER NOT NULL,
+
+                FOREIGN KEY (order_id) REFERENCES orders(id)
+            );
         """)
-        
-        rows = connection.execute(
-            "PRAGMA table_info(products)"
-        ).fetchall()
-        
+
+        rows = connection.execute("PRAGMA table_info(products)").fetchall()
+
         columns = []
-        
+
         for row in rows:
             columns.append(row["name"])
-            
+
         # Добавляем поле только при его отсутствии.
         if "image_path" not in columns:
             connection.execute("""
@@ -92,7 +114,7 @@ def init_db():
                 (extension, content_type)
             VALUES (?, ?)
             """,
-            types
+            types,
         )
 
         connection.commit()
@@ -106,7 +128,7 @@ def seed_db():
 
     connection = get_connection()
 
-    #Считаем количество записей. Если их больше 0, значит записи уже созданы.
+    # Считаем количество записей. Если их больше 0, значит записи уже созданы.
     count = connection.execute("SELECT COUNT(*) FROM products").fetchone()[0]
 
     if count > 0:
@@ -120,7 +142,6 @@ def seed_db():
         ('Книги', 'Художественная и учебная литература'),
         ('Одежда', 'Футболки, куртки, обувь');
      """)
-
 
     connection.executescript("""
         INSERT INTO products (name, description, price, category_id) VALUES
@@ -138,9 +159,8 @@ def seed_db():
     connection.close()
 
 
-
 if __name__ == "__main__":
     """При запуске этого файла создаем таблицы и заполняем."""
-    
+
     init_db()
     seed_db()

@@ -1,0 +1,78 @@
+<h1>Оформление заказа</h1>
+
+<h2>Товары</h2>
+
+<table class="cart-table">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{ for item in items }}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.line_total }} ₽</td>
+        </tr>
+        {{ endfor }}
+    </tbody>
+</table>
+
+<p class="cart-summary">
+    Итого: <strong>{{ total }} ₽</strong>
+</p>
+
+<h2>Данные покупателя</h2>
+
+<p role="status">{{ message }}</p>
+
+<form class="order-form" action="/checkout" method="post">
+    <p>
+        <label for="customer-name">Имя получателя</label>
+
+        <input
+            id="customer-name"
+            name="customer_name"
+            type="text"
+            value="{{ customer_name }}"
+            maxlength="100"
+            autocomplete="name"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="phone">Телефон</label>
+
+        <input
+            id="phone"
+            name="phone"
+            type="tel"
+            value="{{ phone }}"
+            maxlength="30"
+            autocomplete="tel"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="address">Адрес доставки</label>
+
+        <textarea
+            id="address"
+            name="address"
+            rows="3"
+            maxlength="300"
+            autocomplete="street-address"
+            required
+        >{{ address }}</textarea>
+    </p>
+
+    <button type="submit">Подтвердить заказ</button>
+</form>
+
+<a href="/cart">Вернуться в корзину</a>
