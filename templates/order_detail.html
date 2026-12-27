@@ -1,0 +1,38 @@
+<h1>Заказ №{{ order_id }}</h1>
+
+<div class="order-result">
+    <p>Дата: {{ created_at }} (UTC)</p>
+    <p>Получатель: <strong>{{ customer_name }}</strong></p>
+    <p>Телефон: {{ phone }}</p>
+    <p>Адрес доставки: {{ address }}</p>
+</div>
+
+<h2>Состав заказа</h2>
+
+<table class="cart-table">
+    <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{ for item in items }}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.price }} ₽</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.line_total }} ₽</td>
+        </tr>
+        {{ endfor }}
+    </tbody>
+</table>
+
+<p class="cart-summary">
+    Итого: <strong>{{ total }} ₽</strong>
+</p>
+
+<a href="/orders">Вернуться к моим заказам</a>

@@ -121,3 +121,44 @@ def get_by_id(order_id, user_id):
 
     finally:
         connection.close()
+        
+def get_all(user_id):
+    """Получает заказы пользователя: сначала новые."""
+    connection = get_connection()
+
+    try:
+        return connection.execute(
+            """
+            SELECT id, total_cents, created_at
+            FROM orders
+            WHERE user_id = ?
+            ORDER BY id DESC
+            """,
+            (user_id,),
+        ).fetchall()
+
+    finally:
+        connection.close()
+
+
+def get_items(order_id, user_id):
+    """Получает состав заказа, принадлежащего пользователю."""
+    connection = get_connection()
+
+    try:
+        return connection.execute(
+            """
+            SELECT
+                i.product_name,
+                i.price_cents,
+                i.quantity
+            FROM order_items AS i
+            JOIN orders AS o ON o.id = i.order_id
+            WHERE o.id = ? AND o.user_id = ?
+            ORDER BY i.id
+            """,
+            (order_id, user_id),
+        ).fetchall()
+
+    finally:
+        connection.close()

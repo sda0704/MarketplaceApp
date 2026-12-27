@@ -1,5 +1,10 @@
 let saving = false;
 
+/**
+ * Отключает или включает поля и кнопки форм корзины.
+ * 
+ * @param {boolean} value - true для отключения, false для включения.
+ */
 function setBusy(value) {
     const controls = document.querySelectorAll(
         ".cart-action input, .cart-action button"
@@ -10,6 +15,12 @@ function setBusy(value) {
     }
 }
 
+/**
+ * Обновляет счётчик, количество товаров и суммы по ответу сервера.
+ * Удаляет со страницы строки товаров, которых больше нет в корзине.
+ * 
+ * @param {Object} data - Состояние корзины, полученное с сервера. 
+ */
 function showCart(data) {
     document.getElementById("cart-count").textContent = data.count;
 
@@ -46,6 +57,9 @@ function showCart(data) {
     }
 }
 
+/**
+ * Пересчитывает сумму на странице при изменении количества товаров.
+ */
 function recalculateCart() {
     const rows = document.querySelectorAll(".cart-row");
 
@@ -76,6 +90,10 @@ function recalculateCart() {
         : "—";
 }
 
+/**
+ * Отправляет форму корзины на сервер без перезагрузки страницы.
+ * @param {HTMLFormElement} form - Форма добавления, изменения или удаления товара. 
+ */
 async function sendCartForm(form) {
     if (saving || !form.reportValidity()) {
         return;

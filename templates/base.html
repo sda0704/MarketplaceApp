@@ -33,6 +33,7 @@
                 {{ endfor }}
 
                 {{ for username in users }}
+                <a href="/orders">Мои заказы</a>
                 <span>Привет, {{ username }}!</span>
 
                 <form action="/logout" method="post">

@@ -1,0 +1,25 @@
+<h1>Мои заказы</h1>
+
+<p>{{ message }}</p>
+
+<div class="orders">
+    {{ for order in orders }}
+    <div class="order-result">
+        <h2>
+            <a href="/order?id={{ order.id }}">
+                Заказ №{{ order.id }}
+            </a>
+        </h2>
+
+        <p>Дата: {{ order.created_at }} (UTC)</p>
+
+        <p class="product-price">
+            {{ order.total }} ₽
+        </p>
+
+        <a href="/order?id={{ order.id }}">
+            Посмотреть состав
+        </a>
+    </div>
+    {{ endfor }}
+</div>

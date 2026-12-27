@@ -178,3 +178,114 @@ class OrderController(BaseController):
         page = self.build_page("Заказ оформлен", content)
 
         return self.html(page)
+    
+    
+    @route("/orders", method="GET")
+    def history(self):
+        """Показывает историю заказов."""
+        user = self.get_user()
+
+        if user is None:
+            return self.redirect("/login")
+
+        rows = order_model.get_all(user["id"])
+
+        orders = []
+
+        for row in rows:
+            orders.append({
+                "id": row["id"],
+                "created_at": row["created_at"],
+                "total": f'{row["total_cents"] / 100:.2f}',
+            })
+
+        message = ""
+
+        if not orders:
+            message = "У вас пока нет заказов."
+
+        env = {
+            "orders": orders,
+            "message": message,
+        }
+
+        content = self.render("orders.html", env)
+        page = self.build_page("Мои заказы", content)
+
+        return self.html(page)
+
+    @route("/order", method="GET")
+    def detail(self):
+        """Показывает данные и состав заказа."""
+        user = self.get_user()
+
+        if user is None:
+            return self.redirect("/login")
+
+        order_id = self.request.get("id", "")
+
+        if (
+            not order_id.isascii()
+            or not order_id.isdigit()
+            or len(order_id) > 19
+        ):
+            return self.html(
+                "<h1>Заказ не найден</h1>",
+                status=_404,
+            )
+
+        order_id = int(order_id)
+
+        if order_id < 1 or order_id > 9223372036854775807:
+            return self.html(
+                "<h1>Заказ не найден</h1>",
+                status=_404,
+            )
+
+        order = order_model.get_by_id(
+            order_id,
+            user["id"],
+        )
+
+        if order is None:
+            return self.html(
+                "<h1>Заказ не найден</h1>",
+                status=_404,
+            )
+
+        rows = order_model.get_items(
+            order_id,
+            user["id"],
+        )
+
+        items = []
+
+        for row in rows:
+            line_total_cents = (
+                row["price_cents"] * row["quantity"]
+            )
+
+            items.append({
+                "name": row["product_name"],
+                "price": f'{row["price_cents"] / 100:.2f}',
+                "quantity": row["quantity"],
+                "line_total": f"{line_total_cents / 100:.2f}",
+            })
+
+        env = {
+            "order_id": order["id"],
+            "created_at": order["created_at"],
+            "customer_name": order["customer_name"],
+            "phone": order["phone"],
+            "address": order["address"],
+            "total": f'{order["total_cents"] / 100:.2f}',
+            "items": items,
+        }
+
+        content = self.render("order_detail.html", env)
+        page = self.build_page(
+            "Заказ №" + str(order_id),
+            content,
+        )
+
+        return self.html(page)

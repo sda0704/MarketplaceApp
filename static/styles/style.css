@@ -442,3 +442,18 @@ button:focus-visible {
     background-color: white;
     overflow-wrap: anywhere;
 }
+
+/* История заказов */
+
+.orders {
+    display: grid;
+    gap: 20px;
+}
+
+.orders .order-result {
+    width: 100%;
+}
+
+.orders h2 {
+    margin: 0 0 12px;
+}
