@@ -38,6 +38,7 @@ class BaseController:
 
         guests = []
         users = []
+        admins = []
         cart_count = 0
 
         if username is None:
@@ -49,6 +50,9 @@ class BaseController:
 
             if user is not None:
                 cart_count = cart_model.get_count(user["id"])
+                
+                if user["is_admin"]:
+                    admins.append(True)
 
         env = {
             "title": title,
@@ -56,6 +60,7 @@ class BaseController:
             "guests": guests,
             "users": users,
             "cart_count": cart_count,
+            "admins": admins,
         }
 
         return self.render("base.html", env)

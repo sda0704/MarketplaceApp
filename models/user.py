@@ -47,7 +47,7 @@ def get_by_username(username):
     try:
         return connection.execute(
             """
-            SELECT id, username
+            SELECT id, username, is_admin
             FROM users
             WHERE username = ?
             """,

@@ -457,3 +457,110 @@ button:focus-visible {
 .orders h2 {
     margin: 0 0 12px;
 }
+
+/* Управление товарами */
+
+.admin-form {
+    max-width: 640px;
+}
+
+.admin-form select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #bdc5d0;
+    border-radius: 8px;
+    background-color: white;
+    color: #252b35;
+    font: inherit;
+}
+
+.admin-form select:focus-visible {
+    outline: 2px solid #2459a6;
+    outline-offset: 4px;
+}
+
+.admin-table form {
+    margin: 0;
+}
+
+/* Главная страница */
+
+.home-intro {
+    padding: 32px;
+    border: 1px solid #dfe3e9;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.home-intro p {
+    max-width: 600px;
+    margin-bottom: 24px;
+    color: #616975;
+    font-size: 18px;
+}
+
+.catalog-link {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #2459a6;
+    color: white;
+}
+
+.catalog-link:hover {
+    background-color: #1b4788;
+    text-decoration: none;
+}
+
+.home-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.category-card {
+    display: block;
+    padding: 24px;
+    border: 1px solid #dfe3e9;
+    border-radius: 12px;
+    background-color: white;
+    color: #252b35;
+}
+
+.category-card:hover {
+    border-color: #2459a6;
+    text-decoration: none;
+}
+
+.category-card h3 {
+    margin: 0 0 12px;
+    color: #2459a6;
+    font-size: 20px;
+}
+
+.category-card p {
+    margin: 0;
+    color: #616975;
+}
+
+.home-help {
+    margin-top: 32px;
+}
+
+.home-help ol {
+    padding-left: 24px;
+}
+
+.home-help li {
+    margin-bottom: 8px;
+}
+
+/* О нас */
+
+.about-content {
+    max-width: 760px;
+    padding: 24px;
+    border: 1px solid #dfe3e9;
+    border-radius: 12px;
+    background-color: white;
+}

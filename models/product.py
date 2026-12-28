@@ -61,3 +61,106 @@ def get_by_category(category_id, sort="default"):
         ).fetchall()
     finally:
         connection.close()
+        
+        
+def create(name, description, price, category_id, image_path):
+    """Добавляет товар."""
+    connection = get_connection()
+
+    try:
+        connection.execute(
+            """
+            INSERT INTO products (
+                name,
+                description,
+                price,
+                category_id,
+                image_path
+            )
+            VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                name,
+                description,
+                price,
+                category_id,
+                image_path,
+            ),
+        )
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+
+def update(
+    product_id,
+    name,
+    description,
+    price,
+    category_id,
+    image_path,
+):
+    """Изменяет товар."""
+    connection = get_connection()
+
+    try:
+        connection.execute(
+            """
+            UPDATE products
+            SET
+                name = ?,
+                description = ?,
+                price = ?,
+                category_id = ?,
+                image_path = ?
+            WHERE id = ?
+            """,
+            (
+                name,
+                description,
+                price,
+                category_id,
+                image_path,
+                product_id,
+            ),
+        )
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+
+def delete(product_id):
+    """Удаляет товар и его записи в корзинах."""
+    connection = get_connection()
+
+    try:
+        connection.execute(
+            """
+            DELETE FROM cart_items
+            WHERE product_id = ?
+            """,
+            (product_id,),
+        )
+
+        connection.execute(
+            """
+            DELETE FROM products
+            WHERE id = ?
+            """,
+            (product_id,),
+        )
+
+        connection.commit()
+
+    except Exception:
+        connection.rollback()
+        raise
+
+    finally:
+        connection.close()
+        
+        

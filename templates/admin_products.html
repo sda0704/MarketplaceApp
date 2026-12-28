@@ -1,0 +1,51 @@
+<h1>Управление товарами</h1>
+
+<p>
+    <a href="/admin/products/form">Добавить товар</a>
+</p>
+
+<table class="cart-table admin-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Цена</th>
+            <th>Изменение</th>
+            <th>Удаление</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{ for product in products }}
+        <tr>
+            <td>{{ product.id }}</td>
+
+            <td>
+                <a href="/product/{{ product.id }}">
+                    {{ product.name }}
+                </a>
+            </td>
+
+            <td>{{ product.price }} ₽</td>
+
+            <td>
+                <a href="/admin/products/form?id={{ product.id }}">
+                    Редактировать
+                </a>
+            </td>
+
+            <td>
+                <form action="/admin/products/delete" method="post">
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="{{ product.id }}"
+                    >
+
+                    <button type="submit">Удалить</button>
+                </form>
+            </td>
+        </tr>
+        {{ endfor }}
+    </tbody>
+</table>

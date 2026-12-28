@@ -97,6 +97,21 @@ def init_db():
                 DEFAULT '/static/images/no-image.svg'
             """)
 
+        rows = connection.execute(
+            "PRAGMA table_info(users)"
+        ).fetchall()
+
+        columns = []
+
+        for row in rows:
+            columns.append(row["name"])
+
+        if "is_admin" not in columns:
+            connection.execute("""
+                ALTER TABLE users
+                ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0
+            """)
+
         types = [
             (".css", "text/css; charset=utf-8"),
             (".jpg", "image/jpeg"),
@@ -129,11 +144,16 @@ def seed_db():
     connection = get_connection()
 
     # Считаем количество записей. Если их больше 0, значит записи уже созданы.
-    count = connection.execute("SELECT COUNT(*) FROM products").fetchone()[0]
+    products_count = connection.execute(
+        "SELECT COUNT(*) FROM products"
+    ).fetchone()[0]
 
-    if count > 0:
+    categories_count = connection.execute(
+        "SELECT COUNT(*) FROM categories"
+    ).fetchone()[0]
+
+    if products_count > 0 or categories_count > 0:
         connection.close()
-
         return
 
     connection.executescript("""

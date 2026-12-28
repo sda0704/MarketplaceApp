@@ -1,0 +1,83 @@
+<h1>{{ title }}</h1>
+
+<p role="status">{{ message }}</p>
+
+<form
+    class="order-form admin-form"
+    action="/admin/products/save"
+    method="post"
+>
+    <input type="hidden" name="id" value="{{ product.id }}">
+
+    <p>
+        <label for="name">Название</label>
+
+        <input
+            id="name"
+            name="name"
+            type="text"
+            value="{{ product.name }}"
+            maxlength="150"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="description">Описание</label>
+
+        <textarea
+            id="description"
+            name="description"
+            rows="5"
+            maxlength="3000"
+        >{{ product.description }}</textarea>
+    </p>
+
+    <p>
+        <label for="price">Цена в рублях</label>
+
+        <input
+            id="price"
+            name="price"
+            type="number"
+            value="{{ product.price }}"
+            min="0.01"
+            max="1000000000"
+            step="0.01"
+            required
+        >
+    </p>
+
+    <p>
+        <label for="category">Категория</label>
+
+        <select id="category" name="category_id" required>
+            <option value="">Выбери категорию</option>
+
+            {{ for category in categories }}
+            <option
+                value="{{ category.id }}"
+                {{ category.selected }}
+            >
+                {{ category.name }}
+            </option>
+            {{ endfor }}
+        </select>
+    </p>
+
+    <p>
+        <label for="image-path">Путь к картинке</label>
+
+        <input
+            id="image-path"
+            name="image_path"
+            type="text"
+            value="{{ product.image_path }}"
+            placeholder="/static/images/phone.webp"
+        >
+    </p>
+
+    <button type="submit">Сохранить</button>
+</form>
+
+<a href="/admin/products">Вернуться к списку товаров</a>

@@ -24,6 +24,9 @@
                 </a>
 
                 <a href="/about">О нас</a>
+                {{ for admin in admins }}
+                <a href="/admin/products">Товары: управление</a>
+                {{ endfor }}
             </nav>
 
             <div class="account">
